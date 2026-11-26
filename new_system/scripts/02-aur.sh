@@ -41,7 +41,6 @@ aur_install \
 # --- Produktywność / Notatki ---
 aur_install \
   joplin-bin \
-  triliumnext-bin \
   zotero-bin \
   raindrop
   # novelwriter \
@@ -61,7 +60,10 @@ aur_install \
   xpipe-bin \
   fsearch \
   lazyworktree-bin \
-  yubico-authenticator-bin
+  yubico-authenticator-bin \
+  downgrade \
+  filen-desktop-bin \
+  chezetc
   # wl-kbptr
   # czkawka-gui-bin \
   # weylus-bin \
@@ -75,7 +77,8 @@ aur_install \
 # --- Dev / Design ---
 aur_install \
   penpot-desktop-bin \
-  parabolic
+  parabolic \
+  hoppscotch-bin
 
 # --- Media / Other ---
 aur_install \
@@ -86,3 +89,25 @@ aur_install \
 # --- Fonts ---
 aur_install \
   ttf-ms-fonts
+
+# --- Tylko PC ---
+if [[ "${IS_PC:-0}" == 1 ]]; then
+  aur_install \
+    opendeck-bin \
+    huiontablet \
+    zsa-zapp-git \
+    upscayl \
+    an-anime-game-launcher-bin \
+    anycubicslicernext-bin \
+    orca-slicer-bin \
+    droidcam \
+    v4l2loopback-dc-dkms \
+    freefilesync-bin \
+    jdownloader2 \
+    lmstudio-bin \
+    mangojuice-bin \
+    visual-studio-code-bin \
+    yaak-git \
+    vibe-bin \
+    openidea-bin
+fi

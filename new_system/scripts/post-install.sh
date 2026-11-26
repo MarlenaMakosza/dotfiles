@@ -7,7 +7,10 @@ DOTFILES_REPO="https://github.com/MarlenaMakosza/dotfiles"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 LOG="/root/post-install-errors.log"
 
-export INSTALL_USER DOTFILES_REPO
+read -rp "Czy to PC? [t/N] " ans
+[[ $ans =~ ^[tTyY] ]] && IS_PC=1 || IS_PC=0
+
+export INSTALL_USER DOTFILES_REPO IS_PC
 
 FAILED_STEPS=()
 

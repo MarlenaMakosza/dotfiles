@@ -32,7 +32,10 @@ pacman_install \
   fdupes \
   inotify-tools \
   pdfgrep \
-  7zip
+  7zip \
+  kitty \
+  wget \
+  restic
 
 # --- Edytory ---
 pacman_install \
@@ -61,7 +64,8 @@ pacman_install \
   smartmontools \
   ethtool \
   testdisk \
-  worktrunk
+  worktrunk \
+  nvm
   # bridge-utils \
   # nm-connection-editor \
   # podman \
@@ -83,7 +87,10 @@ pacman_install \
   mpv \
   ffmpeg \
   argyllcms \
-  sweethome3d
+  sweethome3d \
+  audacious \
+  elisa \
+  f3d
   # audacity \
   # krita \
   # handbrake \
@@ -121,7 +128,8 @@ pacman_install \
   filelight \
   hardinfo2 \
   kalarm \
-  spectacle
+  spectacle \
+  skanlite
 
 # --- System / Backup / Security ---
 pacman_install \
@@ -151,11 +159,13 @@ pacman_install \
   putty \
   sshfs \
   scrcpy \
-  deskflow
+  deskflow \
+  qbittorrent
 
 # --- Komunikacja ---
 pacman_install \
-  signal-desktop
+  signal-desktop \
+  element-desktop
 
 # --- Misc ---
 pacman_install \
@@ -165,3 +175,48 @@ pacman_install \
   wofi
   # paru
   # waydroid \
+
+# --- Tylko PC ---
+if [[ "${IS_PC:-0}" == 1 ]]; then
+  pacman_install \
+    starship \
+    nushell \
+    inxi \
+    strace \
+    stress-ng \
+    tcpdump \
+    powertop \
+    cpupower \
+    perl-image-exiftool \
+    python-pipx \
+    opencode \
+    llama-cpp \
+    texlab \
+    kdevelop \
+    godot \
+    gcc-fortran \
+    audiotube \
+    cava \
+    guvcview \
+    prusa-slicer \
+    mangohud \
+    goverlay \
+    tailscale \
+    syncthing \
+    nextcloud-client \
+    megacmd \
+    filezilla \
+    opensnitch \
+    kdeconnect \
+    torbrowser-launcher \
+    telegram-desktop \
+    firefox \
+    obsidian \
+    luanti \
+    python-pympress \
+    psensor \
+    udiskie \
+    papirus-icon-theme \
+    rocm-opencl-runtime \
+    rocm-hip-sdk
+fi
