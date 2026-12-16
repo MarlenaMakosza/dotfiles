@@ -1,0 +1,5 @@
+% linux
+
+tworzenie katalogów zagnieżdżonych
+
+mkdir -p <struktura>
