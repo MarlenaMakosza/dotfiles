@@ -8,3 +8,6 @@ eval "$(atuin init zsh)"
 
 # --- zoxide: smart cd ---
 eval "$(zoxide init zsh)"
+
+# --- navi: cheatsheet with our commands ---
+eval "$(navi widget zsh)"
