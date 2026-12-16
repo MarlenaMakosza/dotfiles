@@ -1,4 +1,5 @@
 alias ls='exa -al --color=always --group-directories-first'
+alias cat='bat'
 alias doom="~/.config/emacs/bin/doom"
 
 # === Display profiles ===
