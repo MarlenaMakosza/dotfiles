@@ -2,3 +2,8 @@
 
 # tworzenie katalogów zagnieżdżonych
 mkdir -p <struktura>
+
+# test pokaż plik z /etc
+cat /etc/<plik>
+
+$ plik: ls /etc
