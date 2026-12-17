@@ -2,8 +2,8 @@ alias ls='exa -al --color=always --group-directories-first'
 alias cat='bat'
 alias gat='bat --style=changes'
 alias treegnore='eza --tree --level=3 --icons --git-ignore'
-alias du='dust'
-alias df='duf'
+alias du='dust'                 # drzewko zajętości, od największych
+alias df='duf'                  # tabelka dysków
 alias doom="~/.config/emacs/bin/doom"
 
 # === Display profiles ===
