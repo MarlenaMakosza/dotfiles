@@ -35,7 +35,9 @@ pacman_install \
   fdupes \
   inotify-tools \
   pdfgrep \
-  7zip
+  7zip \
+  bat \
+  navi
 
 # --- Edytory ---
 pacman_install \
