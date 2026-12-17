@@ -47,12 +47,12 @@ sudo setcap CAP_NET_RAW+p $(which trip)
 % dust/du disk usage
 
 # What takes space here, biggest first
-du
+dust
 
 % duf/df, disks
 
 # All disks in a table
-df
+dfuf
 
 # Local disks only
-df --only local
+duf --only local
