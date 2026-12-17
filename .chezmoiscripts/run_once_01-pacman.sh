@@ -37,7 +37,9 @@ pacman_install \
   pdfgrep \
   7zip \
   bat \
-  navi
+  navi \
+  dust \
+  duf
 
 # --- Edytory ---
 pacman_install \
