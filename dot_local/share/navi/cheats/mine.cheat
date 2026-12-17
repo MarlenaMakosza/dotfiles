@@ -42,3 +42,17 @@ trip --protocol tcp --target-port <port> <host>
 
 # Let trip run without sudo (once, after each update)
 sudo setcap CAP_NET_RAW+p $(which trip)
+
+
+% dust/du disk usage
+
+# What takes space here, biggest first
+du
+
+% duf/df, disks
+
+# All disks in a table
+df
+
+# Local disks only
+df --only local
