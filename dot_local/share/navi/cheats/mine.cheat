@@ -52,7 +52,7 @@ dust
 % duf/df, disks
 
 # All disks in a table
-dfuf
+duf
 
 # Local disks only
 duf --only local
