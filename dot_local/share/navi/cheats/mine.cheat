@@ -7,3 +7,38 @@ mkdir -p <struktura>
 cat /etc/<plik>
 
 $ plik: find /etc -maxdepth 1 -type f -printf '%f\n'
+
+% ouch, archives
+
+# Unpack any archive, the format is detected
+ouch decompress <file>
+
+# Unpack into a chosen folder
+ouch decompress <file> --dir <dir>
+
+# Pack files, the format comes from the extension (.zip, .tar.zst, .7z...)
+ouch compress <files> <archive>
+
+# Show what is inside without unpacking
+ouch list <file>
+
+$ file: ls -1 *.zip *.tar* *.tgz *.7z *.rar 2>/dev/null
+
+% yazi, files
+
+# Browse files here
+yazi
+
+# Browse a chosen folder
+yazi <dir>
+
+% trippy, network
+
+# Live traceroute and ping to a host
+trip <host>
+
+# Over a TCP port, when ping (ICMP) is blocked
+trip --protocol tcp --target-port <port> <host>
+
+# Let trip run without sudo (once, after each update)
+sudo setcap CAP_NET_RAW+p $(which trip)
