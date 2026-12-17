@@ -39,7 +39,10 @@ pacman_install \
   bat \
   navi \
   dust \
-  duf
+  duf \
+  ouch \
+  yazi \
+  trippy
 
 # --- Edytory ---
 pacman_install \
