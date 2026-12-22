@@ -3,7 +3,7 @@ set -euo pipefail
 
 # latexmk zakładany z osobnej instalacji texlive-full (run_once_08-texlive.sh).
 
-read -rp "Zainstalować opencode + stack AI (llama.cpp, texlab, postgres-mcp)? [y/N] " answer < /dev/tty
+read -rp "Zainstalować opencode + stack AI (llama.cpp, llama-swap, stable-diffusion.cpp, texlab, postgres-mcp)? [y/N] " answer < /dev/tty
 
 case "$answer" in
   [yY]|[yY][eE][sS]) ;;
@@ -19,6 +19,11 @@ pacman_install() {
 
 # --- opencode + llama.cpp + texlab ---
 pacman_install opencode llama-cpp texlab
+
+# --- llama-swap + obrazki (stable-diffusion.cpp, ROCm: karta AMD) ---
+# Usługa llama-swap wymaga ~/.config/llama-swap/secrets.env (klucz, poza gitem), potem:
+# systemctl --user enable --now llama-swap
+paru -S --noconfirm --needed llama-swap-bin stable-diffusion.cpp-rocm-bin
 
 # --- uv / uvx ---
 if ! command -v uv &>/dev/null; then
