@@ -5,6 +5,9 @@ healthCheckTimeout: 500
 # unload a model after 5 min without requests
 globalTTL: 300
 
+# show aliases (e.g. lfm3-audio-pl:male) in the model list of the web UI
+includeAliasesInList: true
+
 apiKeys:
   - "${env.LLAMA_SWAP_KEY}"
 
@@ -94,6 +97,13 @@ models:
       -m ${m}/LFM3-Audio-2B/LFM3-Audio-2B-Q8_0.gguf
       --mmproj ${m}/LFM3-Audio-2B/mmproj-LFM3-Audio-2B-Q8_0.gguf
       -ngl all --tts-lang pl
+    # the web UI sends OpenAI voices ("coral"...); force ours. Alias ":male" for the male voice
+    filters:
+      setParamsByID:
+        "${MODEL_ID}":
+          voice: female
+        "${MODEL_ID}:male":
+          voice: male
 
   "lfm3-audio-en":
     name: "Mowa po angielsku: lfm3-audio"
@@ -102,5 +112,12 @@ models:
       -m ${m}/LFM3-Audio-2B/LFM3-Audio-2B-Q8_0.gguf
       --mmproj ${m}/LFM3-Audio-2B/mmproj-LFM3-Audio-2B-Q8_0.gguf
       -ngl all --tts-lang en
+    # the web UI sends OpenAI voices ("coral"...); force ours. Alias ":male" for the male voice
+    filters:
+      setParamsByID:
+        "${MODEL_ID}":
+          voice: female
+        "${MODEL_ID}:male":
+          voice: male
 
 # No routing groups: llama-swap default = one model at a time, picking another unloads the previous one.
