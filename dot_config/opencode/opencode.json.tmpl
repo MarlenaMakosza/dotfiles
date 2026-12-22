@@ -150,10 +150,34 @@
           }
         },
         "qwen3.8-flash-next": {
-          "name": "Qwen3.8-Flash-Next (główny)",
+          "name": "Qwen3.8-Flash-Next (główny, czyta obrazki)",
+          "attachment": true,
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
           "limit": {
             "context": 262144,
             "output": 16384
+          }
+        },
+        "gemma-3-27b": {
+          "name": "Gemma 3 27B (czat po polsku)",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "glm-ocr": {
+          "name": "GLM-OCR (tekst z obrazków)",
+          "attachment": true,
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 16384,
+            "output": 4096
           }
         }
       }
