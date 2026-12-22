@@ -10,6 +10,7 @@ macros:
   "big": >-
     -ngl all -fa on -ctk q8_0 -ctv q8_0 -np 1 -t 16 -tb 24
     --mcp-servers-config ${env.HOME}/AI-isolation/mcp.json
+    --cors-origins https://ai.lab.home.arpa,http://localhost:47213
 
 models:
   "qwen3.8-flash-next":
