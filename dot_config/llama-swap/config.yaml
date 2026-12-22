@@ -51,4 +51,12 @@ models:
       -m ${m}/thirteenbit/madlad400-10b-mt-gguf/model-q8_0.gguf
       -ngl all -c 4096
 
+  # OCR: text from scans, screenshots, PDF pages (send the image in chat)
+  "glm-ocr":
+    cmd: >-
+      llama-server --host 127.0.0.1 --port ${PORT}
+      -m ${m}/GLM-OCR/GLM-OCR-Q8_0.gguf
+      --mmproj ${m}/GLM-OCR/mmproj-GLM-OCR-Q8_0.gguf
+      -ngl all -c 16384
+
 # No routing groups: llama-swap default = one model at a time, picking another unloads the previous one.
