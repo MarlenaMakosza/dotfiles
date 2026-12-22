@@ -35,20 +35,4 @@ models:
       llama-server --host 127.0.0.1 --port ${PORT}
       -m ${m}/Qwen2.5-Coder-7B/qwen2.5-coder-7b-q8_0.gguf
       -ngl all -c 16384
-
-routing:
-  router:
-    use: group
-    settings:
-      groups:
-        # big models: one at a time, loading one does not touch autocomplete
-        "big":
-          swap: true
-          exclusive: false
-          members: ["qwen3.8-flash-next", "glm-5.3-flash", "qwen3-coder-next"]
-        # autocomplete stays loaded while big models swap
-        "autocomplete":
-          persistent: true
-          swap: false
-          exclusive: false
-          members: ["qwen2.5-coder-7b"]
+# No routing groups: llama-swap default = one model at a time, picking another unloads the previous one.
