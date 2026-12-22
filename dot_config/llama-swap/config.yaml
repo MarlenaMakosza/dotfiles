@@ -17,19 +17,19 @@ models:
     cmd: >-
       llama-server --host 127.0.0.1 --port ${PORT}
       -m ${m}/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf
-      ${big} --n-cpu-moe 99 -c 65536
+      ${big} --n-cpu-moe 99 -c 262144
 
   "glm-5.3-flash":
     cmd: >-
       llama-server --host 127.0.0.1 --port ${PORT}
       -m ${m}/GLM-5.3-Flash/UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00001-of-00005.gguf
-      ${big} --n-cpu-moe 99 -c 65536
+      ${big} --n-cpu-moe 99 -c 262144
 
   "qwen3-coder-next":
     cmd: >-
       llama-server --host 127.0.0.1 --port ${PORT}
       -m ${m}/models--bartowski--huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/snapshots/4b24fbac95c8496ceb09c3e95d15f9f9d11427d4/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M-00001-of-00002.gguf
-      ${big} --n-cpu-moe 35 --temp 0.2 -c 131072
+      ${big} --n-cpu-moe 35 --temp 0.2 -c 262144
 
   "qwen2.5-coder-7b":
     cmd: >-
