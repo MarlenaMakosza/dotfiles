@@ -59,3 +59,6 @@ duf --only local
 
 # pokaż serwer opencode działający w tle
 pgrep -af 'opencode serve'
+
+# Ile jeszcze pobierania modelu
+command du -sh ~/Models/llama.cpp-cache/Qwen3.8-Flash-Next
