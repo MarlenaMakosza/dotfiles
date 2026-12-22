@@ -72,5 +72,6 @@ models:
       --llm ${m}/Z-Image-Turbo/Qwen3-4B-Instruct-2507-Q8_0.gguf
       --vae ${m}/Z-Image-Turbo/split_files/vae/ae.safetensors
       --cfg-scale 1.0 --steps 8 -W 1024 -H 1024 --eager-load
+      --cors-origins https://ai.lab.home.arpa,http://localhost:47213
 
 # No routing groups: llama-swap default = one model at a time, picking another unloads the previous one.
