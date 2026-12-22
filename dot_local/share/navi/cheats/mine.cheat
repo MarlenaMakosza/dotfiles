@@ -72,3 +72,17 @@ curl -L -o <filename> <url>
 
 $ <url>: echo "https://example.com/file.zip" — URL pliku do pobrania
 $ <filename>: echo "plik.zip" — nazwa pliku wynikowego
+
+% czyszczenie
+
+# Usuń tylko stare wersje pakietów (zostawia 3 ostatnie) — zalecane
+paccache -r
+
+# Nieużywane zależności (orphans)
+sudo pacman -Rns $(pacman -Qtdq)
+
+# Cache użytkownika (~/.cache)
+rm -rf ~/.cache/*
+
+# czyści też cache buildów AUR
+paru -Sc
