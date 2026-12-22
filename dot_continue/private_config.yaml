@@ -1,0 +1,37 @@
+name: Main Config
+version: 1.0.0
+schema: v1
+models:
+  - name: Qwen2.5-Coder 7B autocomplete
+    provider: llama.cpp
+    model: qwen2.5-coder-7b
+    apiBase: http://localhost:8012
+    roles:
+      - autocomplete
+  - name: Qwen3.8 Flash-Next
+    provider: llama.cpp
+    model: qwen3.8-flash-next
+    apiBase: http://localhost:8080
+    roles:
+      - chat
+      - edit
+      - apply
+
+# models:
+#   - name: Llama 3.1 8B
+#     provider: ollama
+#     model: llama3.1:8b
+#     roles:
+#       - chat
+#       - edit
+#       - apply
+#   - name: Qwen2.5-Coder 1.5B
+#     provider: ollama
+#     model: qwen2.5-coder:1.5b-base
+#     roles:
+#       - autocomplete
+#   - name: Nomic Embed
+#     provider: ollama
+#     model: nomic-embed-text:latest
+#     roles:
+#       - embed
