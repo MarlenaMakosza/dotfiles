@@ -2,6 +2,9 @@
 # Reached from laptops via https://ai.lab.home.arpa (Caddy). Key lives in secrets.env, not in git.
 healthCheckTimeout: 500
 
+# unload a model after 5 min without requests
+globalTTL: 300
+
 apiKeys:
   - "${env.LLAMA_SWAP_KEY}"
 
