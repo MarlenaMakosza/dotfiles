@@ -56,3 +56,6 @@ duf
 
 # Local disks only
 duf --only local
+
+# pokaż serwer opencode działający w tle
+pgrep -af 'opencode serve'
