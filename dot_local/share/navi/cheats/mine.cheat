@@ -64,3 +64,11 @@ pgrep -af 'opencode serve'
 
 # Ile jeszcze pobierania modelu
 command du -sh ~/Models/llama.cpp-cache/Qwen3.8-Flash-Next
+
+% curl
+
+# Pobierz plik z URL-a i zapisz pod nazwą, -L — podąża za przekierowaniami (redirectami), -o — zapisuje do pliku o podanej nazwie (inaczej wypisze treść do terminala)
+curl -L -o <filename> <url>
+
+$ <url>: echo "https://example.com/file.zip" — URL pliku do pobrania
+$ <filename>: echo "plik.zip" — nazwa pliku wynikowego
