@@ -102,6 +102,8 @@ models:
       setParamsByID:
         "${MODEL_ID}":
           voice: female
+        "${MODEL_ID}:female":
+          voice: female
         "${MODEL_ID}:male":
           voice: male
 
@@ -116,6 +118,8 @@ models:
     filters:
       setParamsByID:
         "${MODEL_ID}":
+          voice: female
+        "${MODEL_ID}:female":
           voice: female
         "${MODEL_ID}:male":
           voice: male
