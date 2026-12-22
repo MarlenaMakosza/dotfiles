@@ -124,4 +124,20 @@ models:
         "${MODEL_ID}:male":
           voice: male
 
+  # embeddings for semantic search (Embeddings tab, /v1/embeddings); Apache 2.0
+  "qwen3-embedding-0.6b":
+    name: "Embeddingi: qwen3-embedding-0.6b"
+    cmd: >-
+      llama-server --host 127.0.0.1 --port ${PORT}
+      -m ${m}/Qwen3-Embedding-0.6B/Qwen3-Embedding-0.6B-Q8_0.gguf
+      -ngl all --embedding --pooling last -c 8192
+
+  # reranking search results (Rerank tab, /v1/rerank); Apache 2.0
+  "qwen3-reranker-0.6b":
+    name: "Ranking: qwen3-reranker-0.6b"
+    cmd: >-
+      llama-server --host 127.0.0.1 --port ${PORT}
+      -m ${m}/Qwen3-Reranker-0.6B/qwen3-reranker-0.6b-q8_0.gguf
+      -ngl all --rerank -c 8192
+
 # No routing groups: llama-swap default = one model at a time, picking another unloads the previous one.
