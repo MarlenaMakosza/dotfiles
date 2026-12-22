@@ -86,4 +86,21 @@ models:
       --cfg-scale 1.0 --steps 4 -W 1024 -H 1024 --eager-load
       --cors-origins https://ai.lab.home.arpa,https://genimage.lab.home.arpa,http://localhost:47213
 
+  # text to speech (Speech tab, /v1/audio/speech); voice "female" or "male". Same files, language fixed per entry.
+  "lfm3-audio-pl":
+    name: "Mowa po polsku: lfm3-audio"
+    cmd: >-
+      llama-server --host 127.0.0.1 --port ${PORT}
+      -m ${m}/LFM3-Audio-2B/LFM3-Audio-2B-Q8_0.gguf
+      --mmproj ${m}/LFM3-Audio-2B/mmproj-LFM3-Audio-2B-Q8_0.gguf
+      -ngl all --tts-lang pl
+
+  "lfm3-audio-en":
+    name: "Mowa po angielsku: lfm3-audio"
+    cmd: >-
+      llama-server --host 127.0.0.1 --port ${PORT}
+      -m ${m}/LFM3-Audio-2B/LFM3-Audio-2B-Q8_0.gguf
+      --mmproj ${m}/LFM3-Audio-2B/mmproj-LFM3-Audio-2B-Q8_0.gguf
+      -ngl all --tts-lang en
+
 # No routing groups: llama-swap default = one model at a time, picking another unloads the previous one.
