@@ -49,14 +49,6 @@ models:
       -m ${m}/gemma-3-27b-it-Q4_K_M.gguf
       -ngl all -fa on -ctk q8_0 -ctv q8_0 -c 32768
 
-  # translation for ~/Models/latex_translate_madlad.py (native /completion: /upstream/madlad400-10b/completion)
-  "madlad400-10b":
-    name: "Tłumacz: madlad400-10b"
-    cmd: >-
-      llama-server --host 127.0.0.1 --port ${PORT}
-      -m ${m}/thirteenbit/madlad400-10b-mt-gguf/model-q8_0.gguf
-      -ngl all -c 4096
-
   # OCR: text from scans, screenshots, PDF pages (send the image in chat)
   "glm-ocr":
     name: "OCR: glm-ocr"
