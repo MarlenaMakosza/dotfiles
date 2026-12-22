@@ -129,30 +129,31 @@
     },
     "llama.cpp": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "llama-server (local)",
+      "name": "llama-swap na PC (ai.lab.home.arpa)",
       "options": {
-        "baseURL": "http://{{ .serverIp }}:8080/v1"
+        "baseURL": "https://ai.lab.home.arpa/v1",
+        "apiKey": "{env:LLAMA_SWAP_KEY}"
       },
       "models": {
-        "qwen3coder_bartkowski_hui": {
-          "name": "Qwen3 Coder Next Abliterated — llama.cpp",
+        "glm-5.3-flash": {
+          "name": "GLM-5.3-Flash (agent w terminalu)",
           "limit": {
-            "context": 128000,
+            "context": 262144,
             "output": 16384
           }
         },
-        "deepseek_coder_v2_bartowski": {
-          "name": "DeepSeek-Coder-V2-Instruct-0724 Q4 — llama.cpp",
+        "qwen3-coder-next": {
+          "name": "Qwen3-Coder-Next (kod)",
           "limit": {
-            "context": 128000,
+            "context": 262144,
             "output": 16384
           }
         },
-        "qwen3next_bartowski": {
-          "name": "Qwen3-Next-80B-A3B-Instruct Q4 — llama.cpp",
+        "qwen3.8-flash-next": {
+          "name": "Qwen3.8-Flash-Next (główny)",
           "limit": {
-            "context": 32768,
-            "output": 8192
+            "context": 262144,
+            "output": 16384
           }
         }
       }

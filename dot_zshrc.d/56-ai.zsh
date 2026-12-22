@@ -2,6 +2,10 @@
 # Ports: 8080 = big chat/code model (Continue chat/edit, one at a time), 8012 = autocomplete.
 # Extra args are passed through, the last one wins, e.g.: llama-flashnext --n-cpu-moe 60
 
+# Key for llama-swap (https://ai.lab.home.arpa), used by opencode as {env:LLAMA_SWAP_KEY}.
+# Same file Continue reads; it is never in git.
+[[ -r ~/.continue/.env ]] && export "$(grep -m1 '^LLAMA_SWAP_KEY=' ~/.continue/.env)"
+
 # Qwen3.8-Flash-Next: main model for code, chat and web search (MCP SearXNG)
 llama-flashnext() {
   llama-server \
