@@ -1,0 +1,13 @@
+[Unit]
+Description=llama-swap: local AI models on port 47213
+Documentation=https://github.com/mostlygeek/llama-swap
+
+[Service]
+# LLAMA_SWAP_KEY=... ; chmod 600, never in git
+EnvironmentFile=%h/.config/llama-swap/secrets.env
+ExecStart=/usr/bin/llama-swap -config %h/.config/llama-swap/config.yaml -watch-config -listen 0.0.0.0:47213
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
