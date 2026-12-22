@@ -63,7 +63,7 @@ models:
 
   # image generation (stable-diffusion.cpp, Apache 2.0 = commercial OK); Images tab in the web UI
   "z-image-turbo":
-    name: "Obrazki: z-image-turbo"
+    name: "Generowanie obrazków: z-image-turbo"
     checkEndpoint: /sdcpp/v1/capabilities
     cmd: >-
       sd-server --listen-ip 127.0.0.1 --listen-port ${PORT}
