@@ -36,4 +36,19 @@ models:
       llama-server --host 127.0.0.1 --port ${PORT}
       -m ${m}/Qwen2.5-Coder-7B/qwen2.5-coder-7b-q8_0.gguf
       -ngl all -c 16384
+
+  # general chat, good Polish; text only (no mmproj on disk)
+  "gemma-3-27b":
+    cmd: >-
+      llama-server --host 127.0.0.1 --port ${PORT}
+      -m ${m}/gemma-3-27b-it-Q4_K_M.gguf
+      -ngl all -fa on -ctk q8_0 -ctv q8_0 -c 32768
+
+  # translation for ~/Models/latex_translate_madlad.py (native /completion: /upstream/madlad400-10b/completion)
+  "madlad400-10b":
+    cmd: >-
+      llama-server --host 127.0.0.1 --port ${PORT}
+      -m ${m}/thirteenbit/madlad400-10b-mt-gguf/model-q8_0.gguf
+      -ngl all -c 4096
+
 # No routing groups: llama-swap default = one model at a time, picking another unloads the previous one.
