@@ -66,4 +66,15 @@ models:
       --mmproj ${m}/GLM-OCR/mmproj-GLM-OCR-Q8_0.gguf
       -ngl all -c 16384
 
+  # image generation (stable-diffusion.cpp, Apache 2.0 = commercial OK); Images tab in the web UI
+  "z-image-turbo":
+    name: "Obrazki: z-image-turbo"
+    checkEndpoint: /sdcpp/v1/capabilities
+    cmd: >-
+      sd-server --listen-ip 127.0.0.1 --listen-port ${PORT}
+      --diffusion-model ${m}/Z-Image-Turbo/z_image_turbo-Q8_0.gguf
+      --llm ${m}/Z-Image-Turbo/Qwen3-4B-Instruct-2507-Q8_0.gguf
+      --vae ${m}/Z-Image-Turbo/split_files/vae/ae.safetensors
+      --cfg-scale 1.0 --eager-load
+
 # No routing groups: llama-swap default = one model at a time, picking another unloads the previous one.
