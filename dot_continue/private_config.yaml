@@ -1,17 +1,39 @@
 name: Main Config
 version: 1.0.0
 schema: v1
+# All models go through llama-swap on the PC (https://ai.lab.home.arpa), at home and over VPN.
+# The key is in ~/.continue/.env (LLAMA_SWAP_KEY=...), never in git.
 models:
   - name: Qwen2.5-Coder 7B autocomplete
-    provider: llama.cpp
+    provider: openai
     model: qwen2.5-coder-7b
-    apiBase: http://localhost:8012
+    apiBase: https://ai.lab.home.arpa/v1
+    apiKey: ${{ secrets.LLAMA_SWAP_KEY }}
     roles:
       - autocomplete
   - name: Qwen3.8 Flash-Next
-    provider: llama.cpp
+    provider: openai
     model: qwen3.8-flash-next
-    apiBase: http://localhost:8080
+    apiBase: https://ai.lab.home.arpa/v1
+    apiKey: ${{ secrets.LLAMA_SWAP_KEY }}
+    roles:
+      - chat
+      - edit
+      - apply
+  - name: GLM-5.3 Flash
+    provider: openai
+    model: glm-5.3-flash
+    apiBase: https://ai.lab.home.arpa/v1
+    apiKey: ${{ secrets.LLAMA_SWAP_KEY }}
+    roles:
+      - chat
+      - edit
+      - apply
+  - name: Qwen3-Coder-Next
+    provider: openai
+    model: qwen3-coder-next
+    apiBase: https://ai.lab.home.arpa/v1
+    apiKey: ${{ secrets.LLAMA_SWAP_KEY }}
     roles:
       - chat
       - edit
