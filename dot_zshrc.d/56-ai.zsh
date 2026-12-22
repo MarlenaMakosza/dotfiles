@@ -47,7 +47,7 @@ llama-3coder() {
   llama-server \
     -m "$HOME/Models/llama.cpp-cache/models--bartowski--huihui-ai_Qwen3-Coder-Next-abliterated-GGUF/snapshots/4b24fbac95c8496ceb09c3e95d15f9f9d11427d4/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M/huihui-ai_Qwen3-Coder-Next-abliterated-Q5_K_M-00001-of-00002.gguf" \
     --alias qwen3coder_bartkowski_hui \
-    --host 0.0.0.0 \
+    --host 127.0.0.1 \
     --port 8080 \
     --load-mode none \
     -ngl all \
