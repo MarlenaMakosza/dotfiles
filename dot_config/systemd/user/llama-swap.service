@@ -4,6 +4,7 @@ Documentation=https://github.com/mostlygeek/llama-swap
 
 [Service]
 # LLAMA_SWAP_KEY=... ; chmod 600, never in git
+UMask=0077
 EnvironmentFile=%h/.config/llama-swap/secrets.env
 ExecStart=/usr/bin/llama-swap -config %h/.config/llama-swap/config.yaml -watch-config -listen 0.0.0.0:47213
 Restart=on-failure

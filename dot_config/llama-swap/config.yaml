@@ -5,9 +5,14 @@ healthCheckTimeout: 500
 # unload a model after 5 min without requests
 globalTTL: 300
 
-# keep Activity stats across restarts (prompts/captures stay in memory only)
+# keep Activity stats and request/response captures across restarts
+# captures hold prompt text: activity_captures.sqlite stays out of git
 store:
   path: ${env.HOME}/.config/llama-swap/activity.sqlite
+  persistCaptures: true
+
+# MB of compressed captures to keep (default 5); oldest are deleted first
+captureBuffer: 200
 
 # show aliases (e.g. lfm3-audio-pl:male) in the model list of the web UI
 includeAliasesInList: true
