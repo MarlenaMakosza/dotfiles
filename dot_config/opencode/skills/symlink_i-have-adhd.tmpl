@@ -1,0 +1,2 @@
+{{- $p := joinPath .chezmoi.homeDir ".claude/plugins/marketplaces/i-have-adhd/skills/i-have-adhd" -}}
+{{- if stat $p }}{{ $p }}{{ end -}}

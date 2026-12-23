@@ -6,6 +6,10 @@
 # Same file Continue reads; it is never in git.
 [[ -r ~/.continue/.env ]] && export "$(grep -m1 '^LLAMA_SWAP_KEY=' ~/.continue/.env)"
 
+# opencode: skip the ~30 Claude skills (~4.5k tokens per session start on local models).
+# The useful ones are linked in ~/.config/opencode/skills (dotfiles dot_config/opencode/skills).
+export OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1
+
 # Qwen3.8-Flash-Next: main model for code, chat and web search (MCP SearXNG)
 llama-flashnext() {
   llama-server \

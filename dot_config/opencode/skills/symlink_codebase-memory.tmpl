@@ -1,0 +1,2 @@
+{{- $p := joinPath .chezmoi.homeDir ".claude/skills/codebase-memory" -}}
+{{- if stat $p }}{{ $p }}{{ end -}}
