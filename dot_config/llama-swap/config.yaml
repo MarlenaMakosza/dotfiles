@@ -34,6 +34,7 @@ models:
       llama-server --host 127.0.0.1 --port ${PORT}
       -m ${m}/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf
       --mmproj ${m}/Qwen3.8-Flash-Next/mmproj-F16.gguf
+      --spec-type draft-mtp -md ${m}/Qwen3.8-Flash-Next/mtp-Qwen3.8-Flash-Next-Q8_0.gguf
       ${big} --n-cpu-moe 99 -c 262144
 
   "glm-5.3-flash":
