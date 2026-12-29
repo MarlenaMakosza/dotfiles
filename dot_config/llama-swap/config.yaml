@@ -51,6 +51,16 @@ models:
       --spec-draft-n-max 2 --spec-draft-sampling probabilistic -ctkd q8_0 -ctvd q8_0 --poll 100
       ${big} --n-cpu-moe 99 --moe-cache-mib 8000 -c 131072
 
+  # text only, full 256k context (~21 tok/s): bigger KV leaves less room for the expert cache
+  "qwen3.8-flash-next-text-256k":
+    name: "Tylko tekst, długi kontekst 256k (wolniejszy): qwen3.8-flash-next-text-256k"
+    cmd: >-
+      llama-server --host 127.0.0.1 --port ${PORT}
+      -m ${m}/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf
+      --spec-type draft-mtp -md ${m}/Qwen3.8-Flash-Next/mtp-Qwen3.8-Flash-Next-Q8_0.gguf
+      --spec-draft-n-max 2 --spec-draft-sampling probabilistic -ctkd q8_0 -ctvd q8_0 --poll 100
+      ${big} --n-cpu-moe 99 --moe-cache-mib 5500 -c 262144
+
   "glm-5.3-flash":
     name: "Długi: glm-5.3-flash"
     cmd: >-
