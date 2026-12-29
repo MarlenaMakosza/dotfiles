@@ -149,15 +149,22 @@
             "output": 16384
           }
         },
-        "qwen3.8-flash-next": {
-          "name": "Qwen3.8-Flash-Next (główny, czyta obrazki)",
+        "qwen3.8-flash-next-image": {
+          "name": "Qwen3.8-Flash-Next (obrazki i tekst)",
           "attachment": true,
           "modalities": {
             "input": ["text", "image"],
             "output": ["text"]
           },
           "limit": {
-            "context": 262144,
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "qwen3.8-flash-next-text": {
+          "name": "Qwen3.8-Flash-Next (tylko tekst, najszybszy)",
+          "limit": {
+            "context": 131072,
             "output": 16384
           }
         },
