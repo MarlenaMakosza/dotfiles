@@ -28,14 +28,28 @@ macros:
     --cors-origins https://ai.lab.home.arpa,http://localhost:47213
 
 models:
-  "qwen3.8-flash-next":
-    name: "Główny i odczyt obrazków: qwen3.8-flash-next"
+  # Speed (2026-12-29): hot MoE experts cached in VRAM (--moe-cache-mib), 128k ctx to make room.
+  # VRAM is nearly full: don't raise --moe-cache-mib or -c without re-measuring.
+  # with images (~22 tok/s; mmproj takes ~0.9 GB that would otherwise go to the cache)
+  "qwen3.8-flash-next-image":
+    name: "Obrazki (i tekst): qwen3.8-flash-next-image"
     cmd: >-
       llama-server --host 127.0.0.1 --port ${PORT}
       -m ${m}/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf
       --mmproj ${m}/Qwen3.8-Flash-Next/mmproj-F16.gguf
       --spec-type draft-mtp -md ${m}/Qwen3.8-Flash-Next/mtp-Qwen3.8-Flash-Next-Q8_0.gguf
-      ${big} --n-cpu-moe 99 -c 262144
+      --spec-draft-n-max 2 --spec-draft-sampling probabilistic -ctkd q8_0 -ctvd q8_0 --poll 100
+      ${big} --n-cpu-moe 99 --moe-cache-mib 6500 -c 131072
+
+  # text only, fastest (~25 tok/s)
+  "qwen3.8-flash-next-text":
+    name: "Tylko tekst (najszybszy): qwen3.8-flash-next-text"
+    cmd: >-
+      llama-server --host 127.0.0.1 --port ${PORT}
+      -m ${m}/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf
+      --spec-type draft-mtp -md ${m}/Qwen3.8-Flash-Next/mtp-Qwen3.8-Flash-Next-Q8_0.gguf
+      --spec-draft-n-max 2 --spec-draft-sampling probabilistic -ctkd q8_0 -ctvd q8_0 --poll 100
+      ${big} --n-cpu-moe 99 --moe-cache-mib 8000 -c 131072
 
   "glm-5.3-flash":
     name: "Długi: glm-5.3-flash"
