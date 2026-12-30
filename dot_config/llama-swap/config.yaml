@@ -111,6 +111,21 @@ models:
       --cfg-scale 1.0 --steps 8 -W 1024 -H 1024 --eager-load
       --cors-origins https://ai.lab.home.arpa,https://genimage.lab.home.arpa,http://localhost:47213
 
+  # video from text or an image (/sdcpp/v1/vid_gen; Wan2.2 TI2V 5B, Apache 2.0 = commercial OK)
+  # native 1280x704: lower sizes come out blotchy. 49 frames (2 s) ~ 4 min, ~17 GB VRAM (2026-12-30)
+  "wan2.2-ti2v-5b":
+    name: "Generowanie wideo: wan2.2-ti2v-5b"
+    checkEndpoint: /sdcpp/v1/capabilities
+    cmd: >-
+      sd-server --listen-ip 127.0.0.1 --listen-port ${PORT}
+      --diffusion-model ${m}/Wan2.2-TI2V-5B/Wan2.2-TI2V-5B-Q8_0.gguf
+      --t5xxl ${m}/Wan2.2-TI2V-5B/umt5-xxl-encoder-Q8_0.gguf
+      --vae ${m}/Wan2.2-TI2V-5B/split_files/vae/wan2.2_vae.safetensors
+      --attn-type off,diffusion=flash --vae-tiling
+      --sampling-method euler --steps 20 --cfg-scale 5.0 --flow-shift 5.0
+      -W 1280 -H 704 --video-frames 49 --fps 24 --eager-load
+      --cors-origins https://ai.lab.home.arpa,https://genimage.lab.home.arpa,http://localhost:47213
+
   # image editing with Reference Images (FLUX.2 klein 4B, Apache 2.0 = commercial OK)
   "flux2-klein-4b":
     name: "Edycja obrazków: flux2-klein-4b"
